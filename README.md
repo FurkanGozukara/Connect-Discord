@@ -1,3 +1,61 @@
+<!-- SECOURSES:START -->
+<div align="center">
+
+# Connect Discord: Windows Launcher With a Local Proxy for the Discord App
+
+**A Python launcher that starts the official Discord desktop app on Windows through a local proxy on your own PC, without a VPN, a driver or administrator rights.**
+
+<a href="https://www.patreon.com/c/SECourses"><img src="https://img.shields.io/badge/Patreon-Get%20the%20files-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" alt="SECourses on Patreon"></a>
+<a href="https://furkangozukara.com/"><img src="https://img.shields.io/badge/Guide-furkangozukara.com-0EA5E9?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Guide on furkangozukara.com"></a>
+<a href="https://www.youtube.com/@SECourses"><img src="https://img.shields.io/badge/YouTube-SECourses-C50C0C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="SECourses video tutorial on YouTube"></a>
+<a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="SECourses Discord community"></a>
+
+</div>
+
+> [!IMPORTANT]
+> **Made for SECourses Patreon members.** Our own 1-click installers, apps and updates are on Patreon: **[SECourses on Patreon](https://www.patreon.com/c/SECourses)**
+>
+> Not a member, or want to use it in another way? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+
+Connect Discord starts the installed Discord app with a proxy that listens only on `127.0.0.1`. The proxy looks up the Discord hosts with DNS over HTTPS and splits the first TLS message of a connection into smaller parts. Some networks filter connections by reading that message, and the split version passes.
+
+It touches only the host names in `domains.txt`. The traffic stays encrypted between Discord and its servers, and the Windows proxy, DNS and firewall settings stay as they are. The full source code is in this repository.
+
+## What you get
+
+- Start it with `start_discord.bat` on Windows 10 or 11
+- Tests several split modes on a real Discord connection and picks one that works
+- `diagnose.cmd` checks DNS, proxy, TLS and the certificate
+- Uses only the Python standard library and downloads a verified Python runtime when none is installed
+- It does not hide your IP address, and voice and video normally use direct UDP outside the proxy
+
+## 📖 Guides on furkangozukara.com
+
+- [PC Setup, CUDA and Troubleshooting](https://furkangozukara.com/topics/pc-setup/): Make your PC AI-ready: the Windows and Ubuntu requirements installers, fixes for CUDA and C++ build errors, pre-compiled libraries, Hugging Face errors and installation tips.
+- [Computer Tips & Tutorials: Windows, Python, SSDs and AI App Install Errors](https://furkangozukara.com/playlists/computer-related-informative-videos/): Practical computer tutorials: set up Python correctly before installing AI apps, fix common Windows install errors such as Microsoft Visual C++ 14.0.
+
+## ❓ Questions and answers
+
+**Does Connect Discord work like a VPN?**
+
+No. There is no remote server. Your provider and Discord still see your normal IP address and connection data.
+
+**Does it change the Discord installation?**
+
+No. It makes a private copy of the start files in your user folder and leaves the official installation and your profile settings unchanged.
+
+**What should I do when Discord still does not connect?**
+
+Run `diagnose.cmd` first. If it reports `Diagnostic PASSED` and the app still fails, start it with `--verbose` and check whether a host name is missing from `domains.txt`.
+
+## 🔗 SECourses links
+
+[Patreon](https://www.patreon.com/c/SECourses) · [furkangozukara.com](https://furkangozukara.com/) · [YouTube](https://www.youtube.com/@SECourses) · [Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388) · [Stable Diffusion and generative AI hub](https://github.com/FurkanGozukara/Stable-Diffusion) · [About Dr. Furkan Gözükara](https://furkangozukara.com/about/)
+
+---
+
+<!-- SECOURSES:END -->
+
 # Connect Discord
 
 [![Tests](https://github.com/FurkanGozukara/Connect-Discord/actions/workflows/tests.yml/badge.svg)](https://github.com/FurkanGozukara/Connect-Discord/actions/workflows/tests.yml)
